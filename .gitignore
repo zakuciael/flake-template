@@ -1,3 +1,9 @@
+# Ignore local editor settings except the shared Zed configuration.
+/.idea/
+/.vscode/
+/.zed/*
+!/.zed/settings.json
+
 # Ignore the result links from nix build and nix-build.
 /result
 /result-*

@@ -23,7 +23,11 @@ in
         };
       };
       config = {
-        shell.packages = [ tack ];
+        shell.packages = [
+          pkgs.nixd
+          pkgs.tombi
+          tack
+        ];
         devShells.default = pkgs.mkShell {
           shellHook = enablePipeOperators;
           inherit (config.shell) packages env;
