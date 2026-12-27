@@ -33,3 +33,8 @@ frozen = true
 [inputs.tack]
 url = "github:manic-systems/tack"
 frozen = true
+
+[inputs.treefmt-nix]
+url = "github:numtide/treefmt-nix"
+type = "fetch"
+frozen = true

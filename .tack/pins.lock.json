@@ -5,7 +5,8 @@
     "import-tree": "github:denful/import-tree",
     "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
     "tack": "github:manic-systems/tack",
-    "files": "github:mightyiam/files"
+    "files": "github:mightyiam/files",
+    "treefmt-nix": "github:numtide/treefmt-nix"
   },
   "flake-file": {
     "type": "github",
@@ -59,5 +60,13 @@
       "outHash": "sha256-UnHRPQc6wx6Q4jQ85bVXPSv1GUygBtvfa90AgS5/UxU="
     },
     "public": true
+  },
+  "treefmt-nix": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "treefmt-nix",
+    "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+    "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+    "lastModified": 1796678579
   }
 }

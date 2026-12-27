@@ -31,6 +31,7 @@ in
         devShells.default = pkgs.mkShell {
           shellHook = enablePipeOperators;
           inherit (config.shell) packages env;
+          inputsFrom = [ config.treefmt.build.devShell ];
         };
       };
     }

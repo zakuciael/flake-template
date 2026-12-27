@@ -12,6 +12,8 @@
           languages = {
             Nix.language_servers = [
               "nixd"
+              "statix"
+              "deadnix"
               "!nil"
               "..."
             ];
