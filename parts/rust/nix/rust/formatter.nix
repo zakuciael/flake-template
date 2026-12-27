@@ -1,3 +1,11 @@
 {
-  perSystem.treefmt.settings.global.excludes = [ "Cargo.nix" ];
+  perSystem = { toolchain, ... }: {
+    treefmt = {
+      programs.rustfmt = {
+        enable = true;
+        package = toolchain;
+      };
+      settings.global.excludes = [ "Cargo.nix" ];
+    };
+  };
 }

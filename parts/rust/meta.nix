@@ -1,1 +1,1 @@
-{ description = "Shared Rust toolchain and packaging"; }
+{ description = "Shared Rust toolchain, packaging and editor support"; }

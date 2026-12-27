@@ -22,6 +22,9 @@
         mkdir -p "$out/flake-parts"
         cp -R ${../../parts}/. "$out/flake-parts/"
         chmod -R u+w "$out"
+        for manifest in "$out"/flake-parts/*/Cargo.toml; do
+          cat ${./rust-lints.toml} >> "$manifest"
+        done
         base="$out/flake-parts/default"
         cp ${../../.envrc} "$base/.envrc"
         cp ${../../.gitignore} "$base/.gitignore"

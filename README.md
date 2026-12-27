@@ -104,6 +104,8 @@ Review `.envrc` and run `direnv allow` in the project root before opening the ed
 - **JetBrains IDEs** can use [direnv Everywhere](https://plugins.jetbrains.com/plugin/33482-direnv-everywhere).
   Install it from **Settings → Plugins → Marketplace** and check the direnv indicator
   in the status bar. Select the project's SDK or interpreter separately for indexing.
+  In **RustRover**, accept the suggested Rust toolchain and standard library.
+  If either is missing, run `just toolchain` in the generated project's development shell.
 
 #### Zed tasks
 
@@ -139,15 +141,17 @@ nix run github:zakuciael/flake-template -- add rust-bin
 nix build .#my-project
 ```
 
-The CLI inserts Rust instructions at the development marker in the README.
+The CLI inserts Rust instructions at the development and editor markers in the README.
 If a marker is missing or duplicated, the CLI prints that section for you to place.
 
-#### Build
+#### Build and test
 
-Nix builds use the stable toolchain from the locked `rust-overlay` revision.
-Run `just update rust-overlay` to update the compiler.
+The shell and Nix builds use the stable toolchain from the locked `rust-overlay` revision.
+Run `just update rust-overlay` and reload the shell to update the compiler.
 After changing dependencies, run `just generate` and commit `Cargo.lock` and `Cargo.nix` together.
 
+Use `just build` for the default crate and `just clippy` for lints.
+`just test` runs workspace tests with [Nextest](https://nexte.st/) and library doctests with Cargo.
 If your build reads data outside `src/`, include it in `nix/rust/sources.nix`.
 
 ### CI
