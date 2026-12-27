@@ -26,6 +26,11 @@ frozen = true
 url = "github:denful/import-tree"
 frozen = true
 
+[inputs.just-flake]
+url = "github:juspay/just-flake"
+type = "fetch"
+frozen = true
+
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
 frozen = true

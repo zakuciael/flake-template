@@ -6,6 +6,7 @@
     "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
     "tack": "github:manic-systems/tack",
     "files": "github:mightyiam/files",
+    "just-flake": "github:juspay/just-flake",
     "treefmt-nix": "github:numtide/treefmt-nix"
   },
   "flake-file": {
@@ -58,6 +59,19 @@
     "archive": {
       "hash": "sha256-WESY4ZmEDrGusrYvEolloY/86V7+4GrQHL1KuCzNtCg=",
       "outHash": "sha256-UnHRPQc6wx6Q4jQ85bVXPSv1GUygBtvfa90AgS5/UxU="
+    },
+    "public": true
+  },
+  "just-flake": {
+    "type": "github",
+    "owner": "juspay",
+    "repo": "just-flake",
+    "rev": "0e33952a4bcd16cd54ee3aba8111606c237d4526",
+    "narHash": "sha256-NkJfU6H+6vgHkPtZ2ESbZ/h2wnsDQrZvB4vbdUIBx8Q=",
+    "lastModified": 1713316411,
+    "archive": {
+      "hash": "sha256-TfJ+o8d64rB+kIs0bZuDnXJU2cc25cmp5MjrAefIReU=",
+      "outHash": "sha256-Ju7VT1Jai4SgpH0d5OVjU2EXNL3DYKv9ux1Ubc9hLwg="
     },
     "public": true
   },

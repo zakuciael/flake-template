@@ -24,6 +24,7 @@ in
       };
       config = {
         shell.packages = [
+          pkgs.just-lsp
           pkgs.nixd
           pkgs.tombi
           tack
@@ -31,7 +32,10 @@ in
         devShells.default = pkgs.mkShell {
           shellHook = enablePipeOperators;
           inherit (config.shell) packages env;
-          inputsFrom = [ config.treefmt.build.devShell ];
+          inputsFrom = [
+            config.just-flake.outputs.devShell
+            config.treefmt.build.devShell
+          ];
         };
       };
     }

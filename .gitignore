@@ -3,6 +3,7 @@
 /.vscode/
 /.zed/*
 !/.zed/settings.json
+!/.zed/tasks.json
 
 # Ignore the result links from nix build and nix-build.
 /result
@@ -10,6 +11,9 @@
 
 # Keep the direnv cache local. Commit the shared .envrc.
 /.direnv/
+
+# just-flake creates this file when the shell starts.
+/just-flake.just
 
 # Keep local experiments out of Git.
 /.scratch/

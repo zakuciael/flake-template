@@ -1,0 +1,32 @@
+[
+  {
+    "allow_concurrent_runs": false,
+    "command": "just fmt",
+    "label": "Format project files",
+    "use_new_terminal": false
+  },
+  {
+    "allow_concurrent_runs": false,
+    "command": "just generate",
+    "label": "Regenerate files",
+    "use_new_terminal": false
+  },
+  {
+    "allow_concurrent_runs": false,
+    "command": "just check",
+    "label": "Run flake checks",
+    "use_new_terminal": false
+  },
+  {
+    "allow_concurrent_runs": false,
+    "command": "just lock",
+    "label": "Sync Tack pins",
+    "use_new_terminal": false
+  },
+  {
+    "allow_concurrent_runs": false,
+    "command": "just update",
+    "label": "Update all inputs",
+    "use_new_terminal": false
+  }
+]

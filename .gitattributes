@@ -2,6 +2,7 @@
 /.tack/** linguist-generated=true
 /.gitattributes linguist-generated=true
 /.zed/settings.json linguist-generated=true
+/.zed/tasks.json linguist-generated=true
 /default.nix linguist-generated=true
 /nixd.nix linguist-generated=true
 /shell.nix linguist-generated=true

@@ -1,5 +1,11 @@
 {
   "languages": {
+    "Just": {
+      "language_servers": [
+        "just-lsp",
+        "..."
+      ]
+    },
     "Nix": {
       "language_servers": [
         "nixd",

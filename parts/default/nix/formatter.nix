@@ -12,6 +12,7 @@
       flakeFormatter = true;
       settings.global.excludes = [
         ".tack/*"
+        "just-flake.just"
         "LICENSE"
         "LICENSE.*"
         "LICENSE-*"
@@ -22,6 +23,7 @@
         nixfmt.enable = true;
         deadnix.enable = true;
         statix.enable = true;
+        just.enable = true;
         jsonfmt.enable = true;
         mdformat.enable = true;
       };
