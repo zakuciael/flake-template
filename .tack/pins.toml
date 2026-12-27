@@ -22,6 +22,11 @@ frozen = true
 url = "github:hercules-ci/flake-parts"
 frozen = true
 
+[inputs.flake-parts-builder]
+url = "github:tsandrini/flake-parts-builder"
+type = "fetch"
+frozen = true
+
 [inputs.git-hooks]
 url = "github:cachix/git-hooks.nix"
 type = "fetch"

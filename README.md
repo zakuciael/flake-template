@@ -1,5 +1,130 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center">
+  <img src="assets/icon.svg" width="112" height="112" alt="" />
+</p>
 
-# flake-template
+<h1 align="center">flake-template</h1>
 
-Created in [T3 Code](https://t3.codes).
+<h4 align="center">
+  My personal template for starting Nix projects.
+</h4>
+
+## Start a project
+
+Run the CLI from GitHub to create a project with a Nix development shell,
+Git hooks, a formatter and Zed tasks. The CLI copies the selected parts into
+your repository. You can build and maintain the project independently.
+
+### Requirements
+
+Use Nix on `x86_64-linux` with `nix-command` and `flakes` enabled.
+Enable `pipe-operators` or accept the flake setting when Nix prompts you.
+The binary cache at [cache.zakku.eu](https://cache.zakku.eu) is optional.
+
+### Create a repository
+
+Run these commands in the directory where you want to create `my-project`.
+
+```shell
+nix run github:zakuciael/flake-template -- init my-project
+cd my-project
+nix develop -c just check
+```
+
+Use `nix run github:zakuciael/flake-template -- list` to see the available parts.
+To include parts at creation time, pass their names as a comma-separated list after `-p`.
+
+### Initialize a new T3 Code repository
+
+Run these commands from the repository root. The dot tells the CLI to use the
+current directory.
+
+```shell
+nix run github:zakuciael/flake-template -- init .
+git diff
+nix develop -c just check
+```
+
+The CLI replaces the T3 Code starter README and preserves any README you edited.
+It keeps `assets/icon.svg` and supplies a placeholder if the file is missing.
+It runs `git add -N` so Nix can see the new files before you stage their contents.
+
+### Instructions for coding agents
+
+Give the agent this prompt from the new project's root.
+
+```text
+Initialize this repository with github:zakuciael/flake-template.
+Inspect the existing files first. Preserve my edits and assets/icon.svg.
+Run `nix run github:zakuciael/flake-template -- list` to see the available parts.
+Run `nix run github:zakuciael/flake-template -- init .` once. If you selected parts,
+append -p and their comma-separated names to that command.
+Review the diff, run `nix develop -c just check` and report any failures.
+```
+
+## Development
+
+### Load the shell with direnv
+
+If you use [direnv](https://direnv.net/), review `.envrc` and run `direnv allow`
+in the project root. Then [set up your editor](#editor-support) to load
+the environment automatically.
+
+### Project commands
+
+From your project root, run `nix develop` to enter the shell. Run `just` to list the available recipes.
+
+| Command | When to use it |
+| --- | --- |
+| `just fmt` | Format your changes with treefmt. |
+| `just check` | Run the flake checks before pushing. |
+| `just generate` | Refresh generated files after changing their sources. |
+| `just lock` | Sync Tack declarations while keeping existing pins. |
+| `just update nixpkgs` | Advance one input. Omit the name to update all inputs. |
+
+Tack reads Nix access tokens and the configured netrc file by default.
+Set `TACK_NIX_CONF_TOKENS=0` to disable this. Set `SSL_CERT_FILE` to supply a custom CA bundle.
+
+For legacy tools, enable `pipe-operators` in your Nix configuration or pass
+`--extra-experimental-features pipe-operators` to `nix-shell` and `nix-build`.
+The base project needs a default package before you can use `nix-build`.
+
+### Editor support
+
+Review `.envrc` and run `direnv allow` in the project root before opening the editor.
+
+- **Zed** has [built-in direnv support](https://zed.dev/docs/reference/all-settings#direnv-integration).
+  Keep `load_direnv` set to `"direct"`. Reopen the project if you approved it after opening Zed.
+- For **Vim**, install [direnv.vim](https://github.com/direnv/direnv.vim). It follows the working directory.
+  Use `:cd /path/to/project` to switch projects inside Vim.
+- For **Neovim**, install [actionshrimp/direnv.nvim](https://github.com/actionshrimp/direnv.nvim).
+  Set `buffer_setup.autocmd_event` to `"BufReadPre"` so the environment loads
+  before the first language server starts.
+- **JetBrains IDEs** can use [direnv Everywhere](https://plugins.jetbrains.com/plugin/33482-direnv-everywhere).
+  Install it from **Settings → Plugins → Marketplace** and check the direnv indicator
+  in the status bar. Select the project's SDK or interpreter separately for indexing.
+
+#### Zed tasks
+
+To add Zed tasks, create `nix/tasks.nix` with the following module.
+Stage the new file and run `just generate`. The task name supplies the label.
+
+```nix
+{
+  perSystem.zed.tasks = {
+    "List recipes" = "just";
+    "Check in a new terminal" = {
+      command = "just";
+      args = [ "check" ];
+      use_new_terminal = true;
+    };
+  };
+}
+```
+
+## Develop the template
+
+Edit the shared modules in [parts/default/nix](parts/default/nix/).
+This repository imports those modules too. The [CLI](nix/cli/) uses
+[flake-parts-builder](https://github.com/tsandrini/flake-parts-builder) to compose the parts.
+
+Run `nix build` from the repository root to build the CLI.

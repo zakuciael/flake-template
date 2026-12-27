@@ -8,7 +8,8 @@
     "files": "github:mightyiam/files",
     "git-hooks": "github:cachix/git-hooks.nix",
     "just-flake": "github:juspay/just-flake",
-    "treefmt-nix": "github:numtide/treefmt-nix"
+    "treefmt-nix": "github:numtide/treefmt-nix",
+    "flake-parts-builder": "github:tsandrini/flake-parts-builder"
   },
   "flake-file": {
     "type": "github",
@@ -91,5 +92,18 @@
     "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
     "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
     "lastModified": 1796678579
+  },
+  "flake-parts-builder": {
+    "type": "github",
+    "owner": "tsandrini",
+    "repo": "flake-parts-builder",
+    "rev": "7627679442eeff07539a5309ea2c0b7b4d4bc27c",
+    "narHash": "sha256-E/6qVxlyWav3Zt8Xmwmow6V7ncdOMK3zm2DWIbgOXPM=",
+    "lastModified": 1759773842,
+    "archive": {
+      "hash": "sha256-F61FRYTy5RkdpeTCgRBFDmIbcEtoAftmY6HhCCLsGO4=",
+      "outHash": "sha256-E0S9YPAczvVIYCJnV6om6z7waetKknq3AfgSGdS6Aaw="
+    },
+    "public": true
   }
 }
