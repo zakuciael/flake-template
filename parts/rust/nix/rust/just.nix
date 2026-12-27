@@ -1,5 +1,5 @@
 {
-  perSystem = { toolchain, ... }: {
+  perSystem = { toolchain, clippy, ... }: {
     just-flake.features.rust = {
       enable = true;
       justfile = /* just */ ''
@@ -13,7 +13,7 @@
 
         # Lint all workspace targets
         clippy:
-            cargo clippy --workspace --all-targets --locked
+            ${clippy}
 
         # Show the paths for RustRover
         toolchain:

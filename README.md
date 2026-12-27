@@ -166,6 +166,10 @@ Use `just build` for the default crate and `just clippy` for lints.
 In a workspace, the first entry in `workspace.default-members` selects the default.
 If your build reads data outside `src/`, include it in `nix/rust/sources.nix`.
 
+Git hooks run Clippy with your local Cargo cache and check that `Cargo.nix` is current.
+CI builds each crate with crate2nix. It checks Clippy, tests and the generated build
+graph in an isolated Nix build with dependencies from `Cargo.lock`.
+
 ### CI
 
 NixBot runs `nix flake check` by default. Run `just check` locally to catch failures
