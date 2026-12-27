@@ -194,3 +194,14 @@ This repository imports those modules too. The [CLI](nix/cli/) uses
 [flake-parts-builder](https://github.com/tsandrini/flake-parts-builder) to compose the parts.
 
 Run `nix build` from the repository root to build the CLI.
+
+### Verify changes
+
+Run `nix flake check` to test every combination in a sandbox.
+The parts check parses the Nix modules, generates the Cargo build graphs and runs the Rust tests.
+
+To test the published template, run `nix run github:zakuciael/flake-template#test`.
+The integration suite creates Git repositories, enters their shells, regenerates
+files and tests adding parts in both orders. It requires a Nix daemon and network access.
+If GitHub limits anonymous requests, sign in with GitHub CLI and set
+`GH_TOKEN="$(gh auth token)"` for the command.
