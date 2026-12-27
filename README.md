@@ -56,6 +56,7 @@ Give the agent this prompt from the new project's root.
 Initialize this repository with github:zakuciael/flake-template.
 Inspect the existing files first. Preserve my edits and assets/icon.svg.
 Run `nix run github:zakuciael/flake-template -- list` to see the available parts.
+Include nixbot-effects only for custom CI jobs.
 Run `nix run github:zakuciael/flake-template -- init .` once. If you selected parts,
 append -p and their comma-separated names to that command.
 Review the diff, run `nix develop -c just check` and report any failures.
@@ -120,6 +121,18 @@ Stage the new file and run `just generate`. The task name supplies the label.
   };
 }
 ```
+
+### CI
+
+NixBot runs `nix flake check` by default. Run `just check` locally to catch failures
+before pushing. Add builds, tests and lints to `perSystem.checks` in a module under `nix/`.
+
+#### Custom jobs
+
+For jobs that need [NixBot effects](https://github.com/zakuciael/nixbot-effects),
+include `-p nixbot-effects` during initialization.
+
+Define your jobs in `nix/effects.nix`. The module starts with no jobs enabled.
 
 ## Develop the template
 
