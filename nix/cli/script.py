@@ -135,6 +135,7 @@ def main():
     add.set_defaults(directory=Path.cwd())
     args = parser.parse_args()
     available = {p.name for p in (STORE / "flake-parts").iterdir()}
+    available.discard("rust")
     if args.command == "list":
         print(*sorted(available), sep="\n")
         return
@@ -151,6 +152,13 @@ def main():
         selected.add("default")
     if unknown := selected - available:
         parser.error(f"Unknown parts: {', '.join(sorted(unknown))}")
+    rust = any(
+        (STORE / "flake-parts" / part / "Cargo.toml").exists() for part in selected
+    )
+    if rust and (target / "Cargo.toml").exists():
+        parser.error("A Cargo project already exists.")
+    if rust and not re.fullmatch("[a-zA-Z][a-zA-Z0-9_-]*", target.name):
+        parser.error("Use a Rust package name starting with a letter.")
     with tempfile.TemporaryDirectory() as tmp:
         project = Path(tmp) / target.name
         fragments = compose(project, target, ",".join(sorted(selected)), adding)
@@ -158,6 +166,9 @@ def main():
         run("git", "init", "-q", cwd=project)
         run("git", "add", ".", cwd=project)
         run("nix", "run", ".#write-lock", cwd=project)
+        if rust:
+            run("nix", "run", ".#generate-cargo", cwd=project)
+            run("git", "add", "Cargo.lock", "Cargo.nix", cwd=project)
         run("nix", "run", ".#write-files", cwd=project)
         install(project, target, adding)
 

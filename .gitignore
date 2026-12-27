@@ -16,5 +16,6 @@
 /.pre-commit-config.yaml
 /just-flake.just
 
-# Keep local experiments out of Git.
+# Keep local experiments and Cargo build artifacts out of Git.
 /.scratch/
+/target/

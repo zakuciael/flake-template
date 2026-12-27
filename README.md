@@ -56,6 +56,7 @@ Give the agent this prompt from the new project's root.
 Initialize this repository with github:zakuciael/flake-template.
 Inspect the existing files first. Preserve my edits and assets/icon.svg.
 Run `nix run github:zakuciael/flake-template -- list` to see the available parts.
+For a Rust binary, choose rust-bin.
 Include nixbot-effects only for custom CI jobs.
 Run `nix run github:zakuciael/flake-template -- init .` once. If you selected parts,
 append -p and their comma-separated names to that command.
@@ -122,10 +123,32 @@ Stage the new file and run `just generate`. The task name supplies the label.
 }
 ```
 
-### README sections
+### Rust
 
-The CLI inserts part instructions at the development and editor markers in the README.
+Choose one Rust layout. The project directory supplies the crate name.
+
+| Part | Generated project |
+| --- | --- |
+| `rust-bin` | Executable in `src/main.rs`. |
+
+To add Rust to the base project instead, run these commands from `my-project`.
+The directory name becomes the package name.
+
+```shell
+nix run github:zakuciael/flake-template -- add rust-bin
+nix build .#my-project
+```
+
+The CLI inserts Rust instructions at the development marker in the README.
 If a marker is missing or duplicated, the CLI prints that section for you to place.
+
+#### Build
+
+Nix builds use the stable toolchain from the locked `rust-overlay` revision.
+Run `just update rust-overlay` to update the compiler.
+After changing dependencies, run `just generate` and commit `Cargo.lock` and `Cargo.nix` together.
+
+If your build reads data outside `src/`, include it in `nix/rust/sources.nix`.
 
 ### CI
 
