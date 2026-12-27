@@ -8,5 +8,8 @@
 /result
 /result-*
 
+# Keep the direnv cache local. Commit the shared .envrc.
+/.direnv/
+
 # Keep local experiments out of Git.
 /.scratch/
