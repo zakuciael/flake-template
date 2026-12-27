@@ -4,7 +4,8 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "import-tree": "github:denful/import-tree",
     "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
-    "tack": "github:manic-systems/tack"
+    "tack": "github:manic-systems/tack",
+    "files": "github:mightyiam/files"
   },
   "flake-file": {
     "type": "github",
@@ -45,5 +46,18 @@
     "rev": "9402a3b42d9638ab71c08a074e4755730ecb7a61",
     "narHash": "sha256-dxoyn56hF0karF5GHImcaacMRMTEgOBUMczB423ih1U=",
     "lastModified": 1796864130
+  },
+  "files": {
+    "type": "github",
+    "owner": "mightyiam",
+    "repo": "files",
+    "rev": "8942485e480a192db9947f5b6cfbd3587a405050",
+    "narHash": "sha256-y4eG8hrKRBBpHq0+Kxi5Uu45GqtDkiXLjtnDetU8h6s=",
+    "lastModified": 1797274264,
+    "archive": {
+      "hash": "sha256-WESY4ZmEDrGusrYvEolloY/86V7+4GrQHL1KuCzNtCg=",
+      "outHash": "sha256-UnHRPQc6wx6Q4jQ85bVXPSv1GUygBtvfa90AgS5/UxU="
+    },
+    "public": true
   }
 }

@@ -9,6 +9,11 @@ flake-parts = "flake-parts"
 nixpkgs = "nixpkgs"
 nixpkgs-lib = "nixpkgs"
 
+[inputs.files]
+url = "github:mightyiam/files"
+type = "fetch"
+frozen = true
+
 [inputs.flake-file]
 url = "github:denful/flake-file"
 frozen = true

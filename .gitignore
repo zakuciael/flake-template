@@ -1,0 +1,6 @@
+# Ignore the result links from nix build and nix-build.
+/result
+/result-*
+
+# Keep local experiments out of Git.
+/.scratch/
