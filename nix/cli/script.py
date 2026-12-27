@@ -3,6 +3,7 @@
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,12 +17,35 @@ def run(*args, cwd):
     subprocess.run(args, cwd=cwd, check=True)
 
 
-def initialize(project, target, parts):
+def compose(project, target, parts, adding):
     project.mkdir()
     # The upstream init command supplies a different flake and bootstrap.
     subprocess.run(
         [*BUILDER, "-p", parts, project], check=True, stdout=subprocess.DEVNULL
     )
+    if adding:
+        if not all(
+            (target / f).is_file()
+            for f in ("eval.nix", "nix/tack.nix", ".tack/pins.lock.json")
+        ):
+            sys.exit("Run add from the root of a project created by flake-template.")
+        # Copy the same tracked sources that Nix sees. Never copy .git or local caches.
+        tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=target)
+        for name in tracked.split(b"\0"):
+            if not name:
+                continue
+            path = Path(os.fsdecode(name))
+            source = target / path
+            dest = project / path
+            if source.is_symlink() or source.is_dir():
+                continue
+            if dest.exists():
+                if dest.read_bytes() != source.read_bytes():
+                    sys.exit(f"Part conflicts with {path}")
+            elif source.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, dest)
+        return
     (project / "flake.nix").write_bytes(Path(os.environ["FLAKE_ENTRY"]).read_bytes())
     if (target / "assets/icon.svg").exists():
         (project / "assets/icon.svg").unlink()
@@ -35,12 +59,13 @@ def initialize(project, target, parts):
         (project / "README.md").unlink()
 
 
-def install(project, target):
+def install(project, target, adding):
     files = [
         p.relative_to(project)
         for p in project.rglob("*")
         if p.is_file() and ".git" not in p.relative_to(project).parts
     ]
+    updates = []
     for path in files:
         dest = target / path
         if any(
@@ -49,17 +74,34 @@ def install(project, target):
             if p.is_relative_to(target)
         ):
             sys.exit(f"Unsafe destination for {dest}")
-        if dest.is_symlink() or (dest.exists() and path.name != "README.md"):
+        if (
+            adding
+            and dest.is_file()
+            and (project / path).read_bytes() == dest.read_bytes()
+        ):
+            continue
+        generated = path.parts[0] in {".tack", ".zed"} or str(path) in {
+            ".gitattributes",
+            "default.nix",
+            "shell.nix",
+            "nixd.nix",
+        }
+        if dest.is_symlink() or (
+            dest.exists() and path != Path("README.md") and not (adding and generated)
+        ):
             sys.exit(f"File already exists: {dest}")
+        updates.append(path)
+    if not updates:
+        return
     target.mkdir(parents=True, exist_ok=True)
     if not (target / ".git").exists():
         run("git", "init", "-q", cwd=target)
-    for path in files:
+    for path in updates:
         dest = target / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes((project / path).read_bytes())
     # Make new files visible to flakes without staging their contents.
-    run("git", "add", "-N", "--", *files, cwd=target)
+    run("git", "add", "-N", "--", *updates, cwd=target)
 
 
 def main():
@@ -69,6 +111,9 @@ def main():
     init = commands.add_parser("init")
     init.add_argument("directory", type=Path)
     init.add_argument("-p", "--parts", default="default")
+    add = commands.add_parser("add")
+    add.add_argument("parts")
+    add.set_defaults(directory=Path.cwd())
     args = parser.parse_args()
     available = {p.name for p in (STORE / "flake-parts").iterdir()}
     if args.command == "list":
@@ -79,17 +124,22 @@ def main():
         parser.error(
             "Use a project name with letters, digits, periods, underscores or hyphens."
         )
-    selected = set(args.parts.split(",")) | {"default"}
+    adding = args.command == "add"
+    selected = set(args.parts.split(","))
+    if adding and "default" in selected:
+        parser.error("The default part is already installed.")
+    if not adding:
+        selected.add("default")
     if unknown := selected - available:
         parser.error(f"Unknown parts: {', '.join(sorted(unknown))}")
     with tempfile.TemporaryDirectory() as tmp:
         project = Path(tmp) / target.name
-        initialize(project, target, ",".join(sorted(selected)))
+        compose(project, target, ",".join(sorted(selected)), adding)
         run("git", "init", "-q", cwd=project)
         run("git", "add", ".", cwd=project)
         run("nix", "run", ".#write-lock", cwd=project)
         run("nix", "run", ".#write-files", cwd=project)
-        install(project, target)
+        install(project, target, adding)
 
 
 if __name__ == "__main__":

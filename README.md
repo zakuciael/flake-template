@@ -130,7 +130,12 @@ before pushing. Add builds, tests and lints to `perSystem.checks` in a module un
 #### Custom jobs
 
 For jobs that need [NixBot effects](https://github.com/zakuciael/nixbot-effects),
-include `-p nixbot-effects` during initialization.
+include `-p nixbot-effects` during initialization. To add the module to `my-project`,
+run this command from its root before defining any jobs.
+
+```shell
+nix run github:zakuciael/flake-template -- add nixbot-effects
+```
 
 Define your jobs in `nix/effects.nix`. The module starts with no jobs enabled.
 
