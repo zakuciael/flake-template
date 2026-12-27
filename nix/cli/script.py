@@ -23,6 +23,13 @@ def compose(project, target, parts, adding):
     subprocess.run(
         [*BUILDER, "-p", parts, project], check=True, stdout=subprocess.DEVNULL
     )
+    # Collect only builder output before copying any project-owned README files.
+    fragments = []
+    for fragment in sorted(project.glob("README.*.md")):
+        # README.<part>.md defaults to development. An optional suffix selects another section.
+        _, _, section = fragment.stem.removeprefix("README.").partition(".")
+        fragments.append((section or "development", fragment.read_text().strip()))
+        fragment.unlink()
     if adding:
         if not all(
             (target / f).is_file()
@@ -45,7 +52,7 @@ def compose(project, target, parts, adding):
             elif source.exists():
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, dest)
-        return
+        return fragments
     (project / "flake.nix").write_bytes(Path(os.environ["FLAKE_ENTRY"]).read_bytes())
     if (target / "assets/icon.svg").exists():
         (project / "assets/icon.svg").unlink()
@@ -57,6 +64,18 @@ def compose(project, target, parts, adding):
     )
     if readme.exists() and readme.read_text() != starter:
         (project / "README.md").unlink()
+    return fragments
+
+
+def extend_readme(project, fragments):
+    path = project / "README.md"
+    for section, text in fragments:
+        marker = f"<!-- flake-template:{section} -->"
+        original = path.read_text() if path.exists() else ""
+        if original.count(marker) == 1:
+            path.write_text(original.replace(marker, f"{text}\n\n{marker}"))
+        else:
+            print("No unique README marker. Suggested addition:", text, sep="\n")
 
 
 def install(project, target, adding):
@@ -134,7 +153,8 @@ def main():
         parser.error(f"Unknown parts: {', '.join(sorted(unknown))}")
     with tempfile.TemporaryDirectory() as tmp:
         project = Path(tmp) / target.name
-        compose(project, target, ",".join(sorted(selected)), adding)
+        fragments = compose(project, target, ",".join(sorted(selected)), adding)
+        extend_readme(project, fragments)
         run("git", "init", "-q", cwd=project)
         run("git", "add", ".", cwd=project)
         run("nix", "run", ".#write-lock", cwd=project)

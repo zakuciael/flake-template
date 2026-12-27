@@ -56,6 +56,8 @@ Tack can use the access tokens and netrc file configured in Nix to avoid
 anonymous GitHub rate limits. Set `TACK_NIX_CONF_TOKENS=0` to opt out.
 Set `SSL_CERT_FILE` to use a custom CA bundle.
 
+<!-- flake-template:development -->
+
 ### Editor support
 
 After you approve `.envrc`, configure your editor to load the project environment
@@ -157,6 +159,8 @@ if a global `nixd` crashes when NotAShelf restarts it.
 
 On NixOS, [servers installed by Mason can fail to run](https://github.com/mason-org/mason.nvim/issues/428).
 Set `PATH = "append"` in Mason's setup to prefer the shell tools, then restart Neovim.
+
+<!-- flake-template:editors -->
 
 ### Generated files
 

@@ -122,6 +122,11 @@ Stage the new file and run `just generate`. The task name supplies the label.
 }
 ```
 
+### README sections
+
+The CLI inserts part instructions at the development and editor markers in the README.
+If a marker is missing or duplicated, the CLI prints that section for you to place.
+
 ### CI
 
 NixBot runs `nix flake check` by default. Run `just check` locally to catch failures
