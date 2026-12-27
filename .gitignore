@@ -12,7 +12,8 @@
 # Keep the direnv cache local. Commit the shared .envrc.
 /.direnv/
 
-# just-flake creates this file when the shell starts.
+# Git hooks and just-flake create these files when the shell starts.
+/.pre-commit-config.yaml
 /just-flake.just
 
 # Keep local experiments out of Git.

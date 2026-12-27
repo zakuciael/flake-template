@@ -35,6 +35,7 @@ in
           inputsFrom = [
             config.just-flake.outputs.devShell
             config.treefmt.build.devShell
+            config.pre-commit.devShell
           ];
         };
       };

@@ -22,6 +22,11 @@ frozen = true
 url = "github:hercules-ci/flake-parts"
 frozen = true
 
+[inputs.git-hooks]
+url = "github:cachix/git-hooks.nix"
+type = "fetch"
+frozen = true
+
 [inputs.import-tree]
 url = "github:denful/import-tree"
 frozen = true

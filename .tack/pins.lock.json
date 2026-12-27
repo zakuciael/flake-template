@@ -6,6 +6,7 @@
     "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
     "tack": "github:manic-systems/tack",
     "files": "github:mightyiam/files",
+    "git-hooks": "github:cachix/git-hooks.nix",
     "just-flake": "github:juspay/just-flake",
     "treefmt-nix": "github:numtide/treefmt-nix"
   },
@@ -61,6 +62,14 @@
       "outHash": "sha256-UnHRPQc6wx6Q4jQ85bVXPSv1GUygBtvfa90AgS5/UxU="
     },
     "public": true
+  },
+  "git-hooks": {
+    "type": "github",
+    "owner": "cachix",
+    "repo": "git-hooks.nix",
+    "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
+    "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+    "lastModified": 1796777749
   },
   "just-flake": {
     "type": "github",

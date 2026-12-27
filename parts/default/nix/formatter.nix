@@ -10,6 +10,8 @@
     treefmt = {
       projectRootFile = "flake.nix";
       flakeFormatter = true;
+      # The pre-commit check already runs the full formatter.
+      flakeCheck = false;
       settings.global.excludes = [
         ".tack/*"
         "just-flake.just"
