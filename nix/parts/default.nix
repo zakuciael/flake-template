@@ -22,6 +22,9 @@
         mkdir -p "$out/flake-parts"
         cp -R ${../../parts}/. "$out/flake-parts/"
         chmod -R u+w "$out"
+        for src in "$out"/flake-parts/rust-*/src; do
+          cat ${./package.toml} > "$src/../Cargo.toml"
+        done
         for manifest in "$out"/flake-parts/*/Cargo.toml; do
           cat ${./rust-lints.toml} >> "$manifest"
         done
