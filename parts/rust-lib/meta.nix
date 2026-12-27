@@ -1,5 +1,8 @@
 {
   description = "Rust library";
-  conflicts = [ "rust-bin" ];
+  conflicts = [
+    "rust-bin"
+    "rust-workspace"
+  ];
   dependencies = [ "rust" ];
 }

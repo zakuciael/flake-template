@@ -56,7 +56,7 @@ Give the agent this prompt from the new project's root.
 Initialize this repository with github:zakuciael/flake-template.
 Inspect the existing files first. Preserve my edits and assets/icon.svg.
 Run `nix run github:zakuciael/flake-template -- list` to see the available parts.
-For Rust, choose rust-bin or rust-lib.
+For Rust, choose one of rust-bin, rust-lib or rust-workspace.
 Include nixbot-effects only for custom CI jobs.
 Run `nix run github:zakuciael/flake-template -- init .` once. If you selected parts,
 append -p and their comma-separated names to that command.
@@ -133,6 +133,16 @@ Choose one Rust layout. The project directory supplies the crate name.
 | --- | --- |
 | `rust-bin` | Executable in `src/main.rs`. |
 | `rust-lib` | Library and tests in `src/lib.rs`. |
+| `rust-workspace` | CLI in `crates/cli` and library in `crates/core` with shared lints. |
+
+To create a workspace with custom CI support, run these commands from its parent directory.
+
+```shell
+nix run github:zakuciael/flake-template -- init my-workspace -p rust-workspace,nixbot-effects
+cd my-workspace
+nix build
+nix build .#my-workspace-core
+```
 
 To add Rust to the base project instead, run these commands from `my-project`.
 The directory name becomes the package name.
@@ -153,6 +163,7 @@ After changing dependencies, run `just generate` and commit `Cargo.lock` and `Ca
 
 Use `just build` for the default crate and `just clippy` for lints.
 `just test` runs workspace tests with [Nextest](https://nexte.st/) and library doctests with Cargo.
+In a workspace, the first entry in `workspace.default-members` selects the default.
 If your build reads data outside `src/`, include it in `nix/rust/sources.nix`.
 
 ### CI

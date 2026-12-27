@@ -26,11 +26,15 @@
             }
           );
       };
+      manifest = ../../Cargo.toml |> builtins.readFile |> fromTOML;
+      defaultMember = manifest.workspace.default-members |> builtins.head;
+      defaultName =
+        (../../. + "/${defaultMember}/Cargo.toml" |> builtins.readFile |> fromTOML).package.name;
       packages = crates.workspaceMembers |> lib.mapAttrs (_: crate: crate.build);
     in
     lib.optionalAttrs (builtins.pathExists ../../Cargo.nix) {
       packages = packages // {
-        default = crates.rootCrate.build;
+        default = if manifest ? package then crates.rootCrate.build else packages.${defaultName};
       };
       checks = packages |> lib.mapAttrs' (name: lib.nameValuePair "build-${name}");
     };

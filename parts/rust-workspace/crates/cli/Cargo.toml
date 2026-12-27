@@ -1,0 +1,10 @@
+[package]
+name = "NAMEPLACEHOLDER"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+project-core = { package = "NAMEPLACEHOLDER-core", path = "../core" }
+
+[lints]
+workspace = true
