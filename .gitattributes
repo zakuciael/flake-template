@@ -6,3 +6,7 @@
 /default.nix linguist-generated=true
 /nixd.nix linguist-generated=true
 /shell.nix linguist-generated=true
+
+/examples/** linguist-generated=true
+# Preserve the final blank line emitted by crate2nix.
+/examples/**/Cargo.nix whitespace=-blank-at-eof

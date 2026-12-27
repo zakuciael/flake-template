@@ -63,6 +63,18 @@ append -p and their comma-separated names to that command.
 Review the diff, run `nix develop -c just check` and report any failures.
 ```
 
+## Browse the examples
+
+| Layout | Standard | With NixBot effects |
+| --- | --- | --- |
+| Base | [default](examples/standard/default/) | [default](examples/nixbot-effects/default/) |
+| Binary | [rust-bin](examples/standard/rust-bin/) | [rust-bin](examples/nixbot-effects/rust-bin/) |
+| Library | [rust-lib](examples/standard/rust-lib/) | [rust-lib](examples/nixbot-effects/rust-lib/) |
+| Workspace | [rust-workspace](examples/standard/rust-workspace/) | [rust-workspace](examples/nixbot-effects/rust-workspace/) |
+
+The snapshots share this repository's Git root. Generate a separate project
+before trying hooks or commands that write files.
+
 ## Development
 
 ### Load the shell with direnv
@@ -106,6 +118,9 @@ Review `.envrc` and run `direnv allow` in the project root before opening the ed
   in the status bar. Select the project's SDK or interpreter separately for indexing.
   In **RustRover**, accept the suggested Rust toolchain and standard library.
   If either is missing, run `just toolchain` in the generated project's development shell.
+
+See the [workspace editor guide](examples/standard/rust-workspace/README.md#editor-support)
+for JetBrains compatibility, RustRover setup and Vim and Neovim plugin settings.
 
 #### Zed tasks
 
@@ -205,3 +220,13 @@ The integration suite creates Git repositories, enters their shells, regenerates
 files and tests adding parts in both orders. It requires a Nix daemon and network access.
 If GitHub limits anonymous requests, sign in with GitHub CLI and set
 `GH_TOKEN="$(gh auth token)"` for the command.
+
+### Refresh the examples
+
+Start with a clean `examples/` directory. Run `just examples` from the template
+repository's development shell to regenerate the snapshots with your local changes.
+The CLI needs network access to resolve optional inputs.
+
+Review the diff and commit the regenerated examples with your template change.
+Run `nix build --no-link .#checks.x86_64-linux.examples` to check only the snapshots
+and their prerequisites. The check uses the saved pins.

@@ -1,0 +1,10 @@
+[package]
+name = "rust-workspace"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+project-core = { package = "rust-workspace-core", path = "../core" }
+
+[lints]
+workspace = true

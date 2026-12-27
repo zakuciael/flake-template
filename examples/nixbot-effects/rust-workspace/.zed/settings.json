@@ -1,0 +1,62 @@
+{
+  "languages": {
+    "Just": {
+      "language_servers": [
+        "just-lsp",
+        "..."
+      ]
+    },
+    "Nix": {
+      "language_servers": [
+        "nixd",
+        "statix",
+        "deadnix",
+        "!nil",
+        "..."
+      ]
+    },
+    "Rust": {
+      "language_servers": [
+        "rust-analyzer",
+        "..."
+      ]
+    },
+    "TOML": {
+      "language_servers": [
+        "tombi",
+        "!taplo",
+        "..."
+      ]
+    }
+  },
+  "lsp": {
+    "nixd": {
+      "settings": {
+        "nixpkgs": {
+          "expr": "(import ./nixd.nix).nixpkgs"
+        },
+        "options": {
+          "flake-parts": {
+            "expr": "(import ./nixd.nix).debug.options"
+          },
+          "flake-parts-per-system": {
+            "expr": "(import ./nixd.nix).currentSystem.options"
+          }
+        }
+      }
+    },
+    "rust-analyzer": {
+      "binary": {
+        "path": "rust-analyzer"
+      },
+      "initialization_options": {
+        "cargo": {
+          "allTargets": true
+        },
+        "check": {
+          "command": "clippy"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "$declared": {
+    "files": "github:mightyiam/files",
+    "flake-file": "github:denful/flake-file",
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "git-hooks": "github:cachix/git-hooks.nix",
+    "import-tree": "github:denful/import-tree",
+    "just-flake": "github:juspay/just-flake",
+    "nixbot-effects": "github:zakuciael/nixbot-effects",
+    "nixpkgs": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst",
+    "tack": "github:manic-systems/tack",
+    "treefmt-nix": "github:numtide/treefmt-nix"
+  },
+  "files": {
+    "type": "github",
+    "owner": "mightyiam",
+    "repo": "files",
+    "rev": "8942485e480a192db9947f5b6cfbd3587a405050",
+    "narHash": "sha256-y4eG8hrKRBBpHq0+Kxi5Uu45GqtDkiXLjtnDetU8h6s=",
+    "lastModified": 1797274264,
+    "archive": {
+      "hash": "sha256-WESY4ZmEDrGusrYvEolloY/86V7+4GrQHL1KuCzNtCg=",
+      "outHash": "sha256-UnHRPQc6wx6Q4jQ85bVXPSv1GUygBtvfa90AgS5/UxU="
+    },
+    "public": true
+  },
+  "flake-file": {
+    "type": "github",
+    "owner": "denful",
+    "repo": "flake-file",
+    "rev": "721f20a7d099061fefeef0b98bea7f19ccaf4939",
+    "narHash": "sha256-BnMC9xDZQuer9oeQpr+IAUvoKKrWXgmoeYRypTyLb4A=",
+    "lastModified": 1798395273,
+    "public": true
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493
+  },
+  "git-hooks": {
+    "type": "github",
+    "owner": "cachix",
+    "repo": "git-hooks.nix",
+    "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
+    "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+    "lastModified": 1796777749
+  },
+  "import-tree": {
+    "type": "github",
+    "owner": "denful",
+    "repo": "import-tree",
+    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+    "lastModified": 1788467110
+  },
+  "just-flake": {
+    "type": "github",
+    "owner": "juspay",
+    "repo": "just-flake",
+    "rev": "0e33952a4bcd16cd54ee3aba8111606c237d4526",
+    "narHash": "sha256-NkJfU6H+6vgHkPtZ2ESbZ/h2wnsDQrZvB4vbdUIBx8Q=",
+    "lastModified": 1713316411,
+    "archive": {
+      "hash": "sha256-TfJ+o8d64rB+kIs0bZuDnXJU2cc25cmp5MjrAefIReU=",
+      "outHash": "sha256-Ju7VT1Jai4SgpH0d5OVjU2EXNL3DYKv9ux1Ubc9hLwg="
+    },
+    "public": true
+  },
+  "nixbot-effects": {
+    "type": "github",
+    "owner": "zakuciael",
+    "repo": "nixbot-effects",
+    "rev": "dd1b1e386cb7e88356b841fcc8318d98b5ae2928",
+    "narHash": "sha256-AywNm/o2//utsoP3GyMY/DYV4Y1QuXvujHeHNDp7OBU=",
+    "lastModified": 1791155758,
+    "archive": {
+      "hash": "sha256-+otnQ1aVtf9S7c13VAKTXmBxZnD8C9bvk8qnXGHFeWw=",
+      "outHash": "sha256-2kpwkoI/HWg0G9P5bq42OAz8brdg9Hqm0tYJcNfoAjw="
+    },
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2683.1a164748c5d5/nixexprs.tar.zst?lastModified=1797330049&rev=1a164748c5d5451df848db85587cb879247d700a",
+    "rev": "1a164748c5d5451df848db85587cb879247d700a",
+    "narHash": "sha256-V1n7gDHl7NElJB9HbeTYT/QnUpcb9LILNiV3ALXvkVQ=",
+    "lastModified": 1797330049
+  },
+  "tack": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "tack",
+    "rev": "9402a3b42d9638ab71c08a074e4755730ecb7a61",
+    "narHash": "sha256-dxoyn56hF0karF5GHImcaacMRMTEgOBUMczB423ih1U=",
+    "lastModified": 1796864130
+  },
+  "treefmt-nix": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "treefmt-nix",
+    "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+    "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+    "lastModified": 1796678579
+  }
+}
