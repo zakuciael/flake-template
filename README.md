@@ -230,3 +230,8 @@ The CLI needs network access to resolve optional inputs.
 Review the diff and commit the regenerated examples with your template change.
 Run `nix build --no-link .#checks.x86_64-linux.examples` to check only the snapshots
 and their prerequisites. The check uses the saved pins.
+
+## License
+
+This repository uses the [MIT License](LICENSE).
+The CLI leaves the license choice to each generated project.
