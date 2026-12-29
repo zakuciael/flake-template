@@ -1,0 +1,21 @@
+# Ignore local editor settings except the shared Zed configuration.
+/.idea/
+/.vscode/
+/.zed/*
+!/.zed/settings.json
+!/.zed/tasks.json
+
+# Ignore the result links from nix build and nix-build.
+/result
+/result-*
+
+# Keep the direnv cache local. Commit the shared .envrc.
+/.direnv/
+
+# Git hooks and just-flake create these files when the shell starts.
+/.pre-commit-config.yaml
+/just-flake.just
+
+# Keep local experiments and Cargo build artifacts out of Git.
+/.scratch/
+/target/

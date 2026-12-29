@@ -1,4 +1,4 @@
-"""Run each layout both on its own and with NixBot effects."""
+"""Exercise every compatible combination of layouts and optional parts."""
 
 import itertools
 import json
@@ -93,6 +93,14 @@ def check_project(project, parts):
     if not rust:
         run("nix-instantiate", "default.nix", cwd=project, ok=False)
         return
+    if "rust-msrv" in parts:
+        checks = ".#checks.x86_64-linux"
+        enabled = run(
+            "nix", "eval", "--json", checks, "--apply", "c: c ? msrv", cwd=project
+        )
+        assert enabled == "false"
+        run("nix", "develop", "-c", "just", "msrv-set", "1.85", cwd=project)
+        run("nix", "build", "--no-link", checks + ".msrv", cwd=project)
     package = run("nix", "eval", "--raw", ".#default.drvPath", cwd=project)
     assert package == run("nix-instantiate", "default.nix", cwd=project)
     readme = project / "README.md"
@@ -109,6 +117,7 @@ def check_project(project, parts):
 
 
 def check_add(root):
+    run("flake-template", "init", "invalid", "-p", "rust-msrv", cwd=root, ok=False)
     for first, second in [
         ("rust-bin", "nixbot-effects"),
         ("nixbot-effects", "rust-bin"),
@@ -132,20 +141,26 @@ def check_add(root):
         run("git", "add", ".", cwd=project)
         run("flake-template", "add", "rust-lib", cwd=project, ok=False)
         run("git", "diff", "--exit-code", cwd=project)
+        run("flake-template", "add", "rust-msrv", cwd=project)
+        assert (project / "nix/rust/msrv/default.nix").is_file()
+        assert "rust-version" not in (project / "Cargo.toml").read_text()
 
 
 def combinations():
     for layout, effects in itertools.product(
         ("default", "rust-bin", "rust-lib", "rust-workspace"), (False, True)
     ):
-        yield layout + (",nixbot-effects" if effects else "")
+        suffix = ",nixbot-effects" if effects else ""
+        yield layout + suffix
+        if layout != "default":
+            yield layout + ",rust-msrv" + suffix
 
 
 def check_parts(root, script):
     cli = runpy.run_path(script)
     for parts in combinations():
-        group = "nixbot-effects" if "nixbot-effects" in parts else "standard"
-        path = Path(group) / parts.split(",")[0]
+        layout, *options = parts.split(",")
+        path = Path("+".join(options) or "standard") / layout
         project = root / path
         project.parent.mkdir(exist_ok=True)
         selected = ",".join(sorted(set(parts.split(",")) | {"default"}))
@@ -156,6 +171,7 @@ def check_parts(root, script):
         rust = "rust" in parts
         assert (project / "nix/effects.nix").exists() == ("nixbot-effects" in parts)
         assert (project / "nix/rust").exists() == rust
+        assert (project / "nix/rust/msrv").exists() == ("rust-msrv" in parts)
         check_readme(project, rust)
         for module in project.glob("nix/**/*.nix"):
             run("nix-instantiate", "--parse", module, cwd=project)

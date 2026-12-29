@@ -57,6 +57,7 @@ Initialize this repository with github:zakuciael/flake-template.
 Inspect the existing files first. Preserve my edits and assets/icon.svg.
 Run `nix run github:zakuciael/flake-template -- list` to see the available parts.
 For Rust, choose one of rust-bin, rust-lib or rust-workspace.
+Add rust-msrv if the project needs a minimum supported Rust version.
 Include nixbot-effects only for custom CI jobs.
 Run `nix run github:zakuciael/flake-template -- init .` once. If you selected parts,
 append -p and their comma-separated names to that command.
@@ -71,6 +72,10 @@ Review the diff, run `nix develop -c just check` and report any failures.
 | Binary | [rust-bin](examples/standard/rust-bin/) | [rust-bin](examples/nixbot-effects/rust-bin/) |
 | Library | [rust-lib](examples/standard/rust-lib/) | [rust-lib](examples/nixbot-effects/rust-lib/) |
 | Workspace | [rust-workspace](examples/standard/rust-workspace/) | [rust-workspace](examples/nixbot-effects/rust-workspace/) |
+
+The [MSRV examples](examples/rust-msrv/) cover all three Rust layouts.
+The [MSRV examples with NixBot effects](examples/rust-msrv+nixbot-effects/)
+also include custom CI configuration.
 
 The snapshots share this repository's Git root. Generate a separate project
 before trying hooks or commands that write files.
@@ -184,6 +189,22 @@ If your build reads data outside `src/`, include it in `nix/rust/sources.nix`.
 Git hooks run Clippy with your local Cargo cache and check that `Cargo.nix` is current.
 CI builds each crate with crate2nix. It checks Clippy, tests and the generated build
 graph in an isolated Nix build with dependencies from `Cargo.lock`.
+
+#### Minimum supported Rust version
+
+Use the optional `rust-msrv` part to set a [minimum supported Rust version](https://doc.rust-lang.org/cargo/reference/rust-version.html)
+(MSRV) for a crate or an entire workspace. Include it with a Rust layout at
+initialization or run this command from an existing Rust project's root.
+
+```shell
+nix run github:zakuciael/flake-template -- add rust-msrv
+```
+
+Reload the development shell. When the project has code, run `just msrv-find`.
+Review the result before using `just msrv-set` to update the manifests.
+Development stays on stable Rust. CI starts checking the declared compiler
+once you set the version. See the [workspace example](examples/rust-msrv/rust-workspace/README.md#minimum-supported-rust-version)
+for the commands and the scope of the check.
 
 ### CI
 

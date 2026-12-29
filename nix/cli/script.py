@@ -155,6 +155,11 @@ def main():
     rust = any(
         (STORE / "flake-parts" / part / "Cargo.toml").exists() for part in selected
     )
+    if "rust-msrv" in selected and not rust:
+        if not adding or not (target / "nix/rust/toolchain.nix").is_file():
+            parser.error("Select a Rust layout before adding rust-msrv.")
+        if (target / "nix/rust/msrv").exists():
+            parser.error("The rust-msrv part is already installed.")
     if rust and (target / "Cargo.toml").exists():
         parser.error("A Cargo project already exists.")
     if rust and not re.fullmatch("[a-zA-Z][a-zA-Z0-9_-]*", target.name):

@@ -26,7 +26,8 @@ def update_examples(root, paths):
     require_clean_examples()
     for path in paths:
         group, layout = path.parts
-        parts = layout if group == "standard" else f"{layout},{group}"
+        options = [] if group == "standard" else group.split("+")
+        parts = ",".join([layout, *options])
         project = root / path
         print(f"Generating {project.relative_to(root)}", flush=True)
         run("flake-template", "init", project, "-p", parts, cwd=root)

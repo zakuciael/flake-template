@@ -1,0 +1,23 @@
+[package]
+name = "rust-lib"
+version = "0.1.0"
+edition = "2024"
+
+[lints.clippy]
+pedantic = { priority = -1, level = "deny" }
+nursery = { priority = -1, level = "deny" }
+
+panic = "deny"
+panic_in_result_fn = "deny"
+expect_used = "deny"
+unwrap_used = "deny"
+unreachable = "deny"
+unimplemented = "deny"
+todo = "deny"
+exit = "deny"
+
+as_conversions = "deny"
+arithmetic_side_effects = "deny"
+unchecked_time_subtraction = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
